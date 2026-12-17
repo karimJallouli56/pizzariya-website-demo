@@ -22,29 +22,24 @@ npm run build
 npm run preview
 ```
 
-## Publier sur GitHub Pages
+## Publier sur GitHub Pages depuis une branche
 
-Le workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) construit et publie le site à chaque envoi sur la branche `main`. La configuration Vite détecte automatiquement le nom du dépôt pour construire les bons chemins d’images et de fichiers.
+Le site est construit dans le dossier `docs/`, que GitHub Pages peut servir directement depuis la branche `main`. Les chemins de production sont configurés pour le dépôt `pizzariya-website-demo`.
 
-1. Créez un dépôt GitHub vide, sans générer de README ni de licence.
-2. Depuis ce dossier, initialisez Git et créez le premier commit :
-
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Préparer la démo Pizzariya"
-   ```
-
-3. Reliez le dépôt local au vôtre et envoyez la branche :
+1. Construisez le site après chaque modification :
 
    ```bash
-   git remote add origin https://github.com/<utilisateur>/<nom-du-depot>.git
-   git push -u origin main
+   npm run build
    ```
 
-   Remplacez `<utilisateur>` et `<nom-du-depot>` par vos valeurs GitHub.
+2. Ajoutez et poussez les fichiers générés avec le code :
 
-4. Dans GitHub, ouvrez **Settings → Pages → Build and deployment**, puis choisissez **GitHub Actions** comme source.
-5. Ouvrez l’onglet **Actions** et attendez la réussite de « Déployer sur GitHub Pages ».
+   ```bash
+   git add -A
+   git commit -m "Mettre à jour la démo"
+   git push origin main
+   ```
 
-L’adresse publique sera : `https://<utilisateur>.github.io/<nom-du-depot>/`. Les envois suivants sur `main` publieront automatiquement la nouvelle version.
+3. Dans GitHub, ouvrez **Settings → Pages**. Sous **Build and deployment**, sélectionnez **Deploy from a branch**, puis choisissez la branche **main** et le dossier **/docs**, et cliquez sur **Save**.
+
+Le site sera publié à l’adresse `https://karimjallouli56.github.io/pizzariya-website-demo/`. Après chaque changement, relancez `npm run build`, puis committez et poussez aussi le contenu mis à jour de `docs/`.
