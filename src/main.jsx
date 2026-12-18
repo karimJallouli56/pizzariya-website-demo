@@ -545,7 +545,7 @@ function App() {
             {orders.some((savedOrder) => savedOrder.status === 'nouvelle') && <span className="header-admin-count">{orders.filter((savedOrder) => savedOrder.status === 'nouvelle').length}</span>}
           </button>
           <button className="header-cart" type="button" onClick={openCart} aria-label={`Ouvrir le panier, ${cartCount} article${cartCount > 1 ? 's' : ''}`}>
-            <Icon name="cart" size={20} /><span>Mon panier</span><span className="header-cart-count">{cartCount}</span>
+            <Icon name="cart" size={20} /><span>Mon panier</span><span className="header-cart-count" aria-hidden="true">{cartCount}</span>
           </button>
         </div>
       </header>
@@ -605,7 +605,7 @@ function App() {
 
       <div className="mobile-cart-bar">
         <button className="mobile-cart-button" type="button" onClick={openCart} aria-label={`Voir le panier : ${cartCount} article${cartCount > 1 ? 's' : ''}, ${formatPrice(cartTotal)}`}>
-          <span className="mobile-cart-label"><Icon name="cart" size={20} /> Voir le panier <span className="mobile-cart-count">{cartCount}</span></span>
+          <span className="mobile-cart-label"><Icon name="cart" size={20} /> Voir le panier <span className="mobile-cart-count" aria-hidden="true">{cartCount}</span></span>
           <strong>{formatPrice(cartTotal)}</strong>
         </button>
       </div>
