@@ -130,9 +130,9 @@ h1 em, h2 em { color: var(--tomato); font-weight: 600; }
 
 /* Pizza cards: round floating photos with the centered layout from the reference. */
 .pizza-grid { align-items: stretch; row-gap: 36px; }
-.pizza-card { position: relative; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.pizza-card { position: relative; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: pointer; }
 .pizza-card:hover { transform: translateY(-3px); box-shadow: none; }
-.pizza-card-image-wrap { position: relative; height: 210px; margin-bottom: -78px; display: flex; justify-content: center; align-items: flex-start; overflow: visible; background: transparent; }
+.pizza-card-image-wrap { position: static; height: 210px; margin-bottom: -78px; display: flex; justify-content: center; align-items: flex-start; overflow: visible; background: transparent; }
 .pizza-card-image { position: absolute; z-index: 2; top: 0; left: 50%; width: 210px; height: 210px; border-radius: 0; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 9px 9px rgba(71, 46, 27, .2)); transition: transform .35s ease; }
 .pizza-card:hover .pizza-card-image { transform: translateX(-50%) scale(1.025); }
 .pizza-category { z-index: 3; top: 5px; left: 14px; padding: 7px 11px; }

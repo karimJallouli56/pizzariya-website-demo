@@ -146,7 +146,7 @@ function Dialog({ titleId, closeRef, onClose, children, className = '' }) {
 
 function PizzaCard({ pizza, onCustomize }) {
   return (
-    <article className="pizza-card">
+    <article className="pizza-card" onClick={() => onCustomize(pizza)}>
       <div className="pizza-card-image-wrap">
         <img className="pizza-card-image" src={imageUrl(pizza.image)} alt={`Pizza ${pizza.name} fraîchement préparée`} loading="lazy" />
         <span className="pizza-category">{pizza.category}</span>
@@ -156,7 +156,7 @@ function PizzaCard({ pizza, onCustomize }) {
         <p className="pizza-description">{pizza.description}</p>
         <p className="pizza-ingredients">{pizza.ingredients}</p>
         <p className="pizza-price"><span>Dès</span><strong>{formatPrice(pizza.prices.classique)}</strong></p>
-        <button className="button button--outline button--full" type="button" onClick={(event) => onCustomize(pizza, event.currentTarget)}>
+        <button className="button button--outline button--full" type="button">
           Personnaliser <Icon name="arrow" size={17} />
         </button>
       </div>
